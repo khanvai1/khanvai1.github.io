@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An opinion article about security risks in AI agents by Md Kamrul Hasan Khan Sagor.">
+  <title>Security Risks of AI Agents | Md Kamrul Hasan Khan Sagor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">MKHS<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#research">Research</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="article.html" aria-current="page">Opinion Article</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </header>
+
+  <main class="article-main">
+    <a class="back-link" href="index.html">← Back to portfolio</a>
+    <header class="article-header">
+      <p class="eyebrow">OPINION · AI SECURITY</p>
+      <h1>AI agents need security boundaries, not just better instructions.</h1>
+      <p class="article-deck">The biggest security change in agentic AI is not that models can produce more convincing text. It is that they can now use tools, access information, and change things outside the conversation.</p>
+      <div class="article-byline">Md Kamrul Hasan Khan Sagor <span>·</span> Working research draft</div>
+    </header>
+
+    <div class="draft-notice">
+      <strong>Draft for review before publication.</strong> The cited research is linked below so it can be read and checked. The final version should reflect the author's own reading, conclusions, and wording.
+    </div>
+
+    <article class="prose">
+      <p>AI agents are useful because they can do more than answer a question. An agent may search the web, read documents, organize information, write code, or interact with another application. That ability is also the reason I think agent security deserves more attention than simply asking whether a model gives a safe answer. When an AI system can take action, a mistake or a successful attack can become an event in the outside world.</p>
+
+      <p>For a traditional chatbot, a harmful response is usually still text. A person has to decide whether to copy it, send it, or act on it. An agent changes that relationship. If it has access to email, files, a browser, or a business application, it may be able to carry out a task directly. The central security question becomes: <em>How can we make sure an agent uses its permissions only in ways that match the user's intention?</em></p>
+
+      <h2>Untrusted information can become an instruction</h2>
+      <p>One of the most important risks is indirect prompt injection. An agent may be asked to summarize a webpage or inspect an email. That external content can contain instructions aimed at the agent rather than information intended for the user. If the agent treats those instructions as trustworthy, the content it was supposed to analyze can influence what it does next.</p>
+
+      <p>Debenedetti and colleagues examine this problem in <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html">“AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents” (NeurIPS 2024)</a>. Their benchmark includes realistic tasks involving tools such as email clients and banking websites, along with security test cases. I find the benchmark approach important because it tests agents in situations where outside content and tool use interact, rather than judging safety from a model's answer alone.</p>
+
+      <p>This distinction matters. A system might correctly explain that an email contains suspicious instructions but still follow those instructions while processing the email. In that case, the explanation is safe while the behavior is not. Security evaluation should therefore inspect the sequence of actions an agent takes, not only the final message it produces.</p>
+
+      <h2>Capability does not automatically create control</h2>
+      <p>It is tempting to assume that a more capable model will also be a more secure agent. I do not think that is a safe assumption. Reasoning ability may help an agent understand a task, but security also depends on what data it can access, which tools it can call, how those tools are constrained, and whether untrusted content can influence its decisions.</p>
+
+      <p>Research on web agents makes this concern concrete. Evtimov and colleagues introduce <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/1c9818387f5dd0a0bc151214660f059d-Abstract-Datasets_and_Benchmarks_Track.html">“WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks” (NeurIPS 2025)</a>, an end-to-end benchmark for evaluating prompt injection against web agents. Their work emphasizes realistic attack objectives and constrained attacker capabilities. One useful lesson is that researchers need to distinguish between an agent beginning to follow an attack and an attacker actually achieving the intended outcome. Those are different security measurements.</p>
+
+      <p>That distinction should influence how companies report agent safety. A single success rate can hide important details. Did the agent reveal information? Did it attempt an unauthorized action but fail? Did it complete the attacker's goal? Did the defense block the attack but also prevent the user from completing a legitimate task? These outcomes should not be treated as equivalent.</p>
+
+      <h2>Permission design should be part of the architecture</h2>
+      <p>My view is that the strongest practical starting point is to limit what an agent can do before relying on it to interpret every instruction correctly. An agent that only needs to summarize a document should not automatically have permission to send email, modify files, or make purchases. Access should be narrow, temporary when possible, and tied to the task.</p>
+
+      <p>This is the principle of least privilege, applied to agent systems. It is not a complete defense against prompt injection, but it can reduce the damage when an agent is manipulated. A system should also separate reading from acting. Reading an email should not imply permission to follow instructions found inside that email. Drafting a message should not automatically authorize sending it. Actions with meaningful consequences should require clear confirmation from the user.</p>
+
+      <p>Jia and colleagues explore a related idea in <a href="https://aclanthology.org/2025.acl-long.1435/">“The Task Shield: Enforcing Task Alignment to Defend Against Indirect Prompt Injection in LLM Agents” (ACL 2025)</a>. Rather than treating the problem only as blocking harmful-looking outputs, the paper frames defense around whether each action remains aligned with the user's task. I think this is a useful direction because it focuses on the relationship between the user's goal and the agent's behavior. A defense should ask not only whether an instruction looks suspicious, but also whether the proposed action is actually necessary for the task the user requested.</p>
+
+      <h2>Security tests should measure usefulness too</h2>
+      <p>There is a tradeoff that deserves honest attention. If an agent is blocked from every external source and every consequential tool, it may be secure in a narrow sense but no longer useful. On the other hand, if it has broad permissions so that it can complete tasks smoothly, one successful manipulation may have serious consequences. The goal should not be maximum restriction or maximum autonomy. It should be controlled autonomy.</p>
+
+      <p>That means evaluating both security and task performance. A defense that stops every attack by refusing every task is not a good solution. Researchers should test whether an agent resists malicious instructions while still completing legitimate work. Benchmarks such as AgentDojo and WASP are valuable because they help make those evaluations more systematic. I would like to see future evaluations include more realistic permission models, different levels of user confirmation, and clear reporting of what the agent tried to do versus what it actually completed.</p>
+
+      <h2>Trust should be earned at the action boundary</h2>
+      <p>AI agents will probably become more common as software connects language models to everyday tools. That makes security a design problem, not a feature that can be added at the end. Developers need to treat webpages, emails, documents, and tool outputs as untrusted data; keep permissions limited; verify important actions; and record enough activity to investigate failures. Users should be able to understand what an agent is about to do and stop it before an irreversible action happens.</p>
+
+      <p>I am optimistic about agentic AI, but I do not think convenience is a reason to give software unlimited authority. An agent should earn access through the task it needs to perform, and its actions should remain visible and reviewable. Better models may improve how agents reason, but dependable systems will also need careful permission design, meaningful testing, and human control at the moments that matter.</p>
+
+      <p>The question I keep coming back to is simple: if an agent misunderstands a request or encounters malicious instructions, how much damage can it cause before anyone notices? That is the question I believe security research should answer before we trust agents with more of our digital lives.</p>
+
+      <h2>Research cited</h2>
+      <ol class="references">
+        <li>Edoardo Debenedetti, Jie Zhang, Mislav Balunovic, Luca Beurer-Kellner, Marc Fischer, and Florian Tramèr. “AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents.” <em>Advances in Neural Information Processing Systems 37</em>, 2024. <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html">Paper</a>.</li>
+        <li>Ivan Evtimov, Arman Zharmagambetov, Aaron Grattafiori, Chuan Guo, and Kamalika Chaudhuri. “WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks.” <em>Advances in Neural Information Processing Systems 38</em>, 2025. <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/1c9818387f5dd0a0bc151214660f059d-Abstract-Datasets_and_Benchmarks_Track.html">Paper</a>.</li>
+        <li>Feiran Jia, Tong Wu, Xin Qin, and Anna Squicciarini. “The Task Shield: Enforcing Task Alignment to Defend Against Indirect Prompt Injection in LLM Agents.” <em>Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics</em>, 2025. <a href="https://aclanthology.org/2025.acl-long.1435/">Paper</a>.</li>
+      </ol>
+    </article>
+    <div class="article-end"><a class="button button-primary" href="index.html">Return to portfolio</a></div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Md Kamrul Hasan Khan Sagor</span>
+    <span><a href="mailto:sagorm43@rowan.edu">Get in touch ↗</a></span>
+  </footer>
+</body>
+</html>
